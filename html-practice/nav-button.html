@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy to Clipboard Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      background: #f5f5f5;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .message {
+      margin-top: 10px;
+      color: green;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Copy Text Example</h2>
+    <input type="text" id="textInput" value="Hello, copy me!">
+    <br>
+    <button onclick="copyText()">Copy</button>
+    <div class="message" id="message">Copied! ✔️</div>
+  </div>
+
+  <script>
+    function copyText() {
+      const input = document.getElementById("textInput");
+
+      navigator.clipboard.writeText(input.value)
+        .then(() => {
+          const msg = document.getElementById("message");
+          msg.style.display = "block";
+
+          setTimeout(() => {
+            msg.style.display = "none";
+          }, 2000);
+        })
+        .catch(err => {
+          alert("Failed to copy: " + err);
+        });
+    }
+  </script>
+
+</body>
+</html>
